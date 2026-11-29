@@ -13,6 +13,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkAnalytics } from "../artifacts/site/scripts/check-analytics.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const kidsBuild = join(root, "tmp", "site-build", "kids");
@@ -112,5 +113,9 @@ if (stray.length) throw new Error(`Files that must not ship: ${stray.join(", ")}
 for (const required of [KIDS_SHELL, "en/index.html", "404.html", "robots.txt", "sitemap.xml", "_headers", "_redirects"]) {
   if (!existsSync(join(out, required))) throw new Error(`Missing from the assembled site: ${required}`);
 }
+
+// 7. Every page that ships, Kids included, carries the GA4 tag (docs/analytics.md).
+const analytics = checkAnalytics(out);
+if (analytics.errors.length) throw new Error(`Pages without the GA4 tag:\n  ${analytics.errors.join("\n  ")}`);
 
 console.log(`Assembled ${files(out).length} files into ${relative(root, out)} (${homeLocales.length} homepages, ${locales.length + 1} Kids languages).`);

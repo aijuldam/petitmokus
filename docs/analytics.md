@@ -8,6 +8,18 @@ One GA4 property, `G-7BEQT7FNFW`, covers all of petitmokus.com:
   builds send nothing.
 - Kids (`/{locale}/kids/`): the same tag in `artifacts/petit-mokus/index.html`.
 
+## New pages are tagged automatically
+
+Any page built with `layouts/Base.astro` gets the tag with no extra step, and
+new Kids screens live inside the Kids shell, which already has it. A build check
+makes sure nothing slips through: `artifacts/site/scripts/check-analytics.mjs`
+runs after `astro build` and again over the assembled site (Kids included), and
+fails the build when a page has no GA4 tag or names another GA4 property. A page
+that must stay untagged goes in its `EXEMPT` list with a written reason.
+
+BabyNaming and PlanIt are out of scope on purpose: they keep cookieless Vercel
+Web Analytics (decision of 29 Nov 2026). Atelier uses Fourthwall's analytics.
+
 Settings on both: Consent Mode v2 (ads denied, analytics granted, no banner
 yet), IP anonymised, Google signals and ad personalisation off.
 
