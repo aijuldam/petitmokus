@@ -1,0 +1,38 @@
+---
+// GA4 for the parent site. Same property and settings as the Kids app
+// (artifacts/petit-mokus/index.html), so one property covers all of
+// petitmokus.com and a visit that moves from the homepage into Kids stays one
+// session. Traffic sources (Organic Search, Organic Social: Instagram,
+// Pinterest, Direct, Referral) come from GA4's default channel grouping;
+// links we share ourselves carry UTM tags (see docs/analytics.md).
+//
+// Only petitmokus.com loads the tag, so Cloudflare previews (*.pages.dev)
+// and local builds never count as traffic.
+const GA_ID = "G-7BEQT7FNFW";
+---
+<script is:inline define:vars={{ GA_ID }}>
+  if (location.hostname === "petitmokus.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { dataLayer.push(arguments); };
+    // Consent Mode v2: denied by default, analytics granted immediately
+    // (no cookie banner yet), ads always denied. Same as Kids.
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 1500,
+    });
+    gtag("consent", "update", { analytics_storage: "granted" });
+    gtag("js", new Date());
+    gtag("config", GA_ID, {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+  }
+</script>

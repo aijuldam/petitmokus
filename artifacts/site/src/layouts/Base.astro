@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
 import LanguageList from "../components/LanguageList.astro";
 import WorldSymbol from "../components/WorldSymbol.astro";
 import { type Locale, UI } from "../lib/i18n";
@@ -64,6 +65,7 @@ const links: { href: string; label: string; current?: boolean; symbol?: SymbolId
     <meta name="twitter:card" content="summary" />
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
