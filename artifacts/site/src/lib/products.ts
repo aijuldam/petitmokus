@@ -79,11 +79,19 @@ export function navProducts(): Product[] {
 }
 
 /**
+ * Hosts measured by this site's own GA4 property (G-7BEQT7FNFW, see
+ * docs/analytics.md). A UTM tag on a link to them would replace the visitor's
+ * real source (Instagram, Google...) with "petitmokus", so they get none; GA4
+ * cross-domain measurement links the two sites instead.
+ */
+export const SAME_ANALYTICS_HOSTS: readonly string[] = ["atelier.petitmokus.com"];
+
+/**
  * Where a link to a product goes. Pages on petitmokus.com itself get a plain
  * relative path (no UTM, so Cloudflare page grouping stays clean). Other
  * hosts get `lang`, and homepage tiles and stops also get the site's UTM
  * pattern; header and footer links carry no UTM, unless the product sets
- * `tagNav` (then campaign "nav").
+ * `tagNav` (then campaign "nav"). Hosts in SAME_ANALYTICS_HOSTS never do.
  */
 export function productHref(p: Product, locale: Locale, placement: "tile" | "world" | "nav"): string | null {
   if (!p.url) return null;
@@ -91,6 +99,7 @@ export function productHref(p: Product, locale: Locale, placement: "tile" | "wor
   if (url.origin === SITE) return url.pathname;
   url.searchParams.set("lang", productLang(p, locale));
   if (placement === "nav" && !p.tagNav) return url.toString();
+  if (SAME_ANALYTICS_HOSTS.includes(url.host)) return url.toString();
   url.searchParams.set("utm_source", "petitmokus");
   url.searchParams.set("utm_medium", "site");
   url.searchParams.set("utm_campaign", placement === "nav" ? "nav" : "homepage");

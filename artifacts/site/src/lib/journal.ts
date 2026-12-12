@@ -1,6 +1,6 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "./i18n";
-import { productLang, productUrl, REGISTRY, isLive, visibleProducts } from "./products";
+import { productLang, productUrl, REGISTRY, SAME_ANALYTICS_HOSTS, isLive, visibleProducts } from "./products";
 import { absolute, BRAND, SITE } from "./site";
 
 /**
@@ -64,6 +64,7 @@ export function appHref(productId: string, locale: Locale): string | null {
   const url = new URL(p.url.replace("{locale}", locale));
   if (url.origin === SITE) return url.pathname;
   url.searchParams.set("lang", productLang(p, locale));
+  if (SAME_ANALYTICS_HOSTS.includes(url.host)) return url.toString();
   url.searchParams.set("utm_source", "petitmokus");
   url.searchParams.set("utm_medium", "site");
   return url.toString();
