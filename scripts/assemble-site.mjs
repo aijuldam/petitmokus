@@ -155,4 +155,17 @@ for (const required of [KIDS_SHELL, "en/index.html", "404.html", "robots.txt", "
 const analytics = checkAnalytics(out);
 if (analytics.errors.length) throw new Error(`Pages without the GA4 tag:\n  ${analytics.errors.join("\n  ")}`);
 
+// 8. No image over 150 KB ships: one heavy photo costs a phone on a slow
+// connection seconds (growth audit B02). Compress or resize it instead.
+const MAX_IMAGE_BYTES = 150 * 1024;
+const heavy = files(out)
+  .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
+  .map((f) => ({ f, size: statSync(join(out, f)).size }))
+  .filter(({ size }) => size > MAX_IMAGE_BYTES);
+if (heavy.length) {
+  throw new Error(
+    `Images over ${MAX_IMAGE_BYTES / 1024} KB:\n  ${heavy.map(({ f, size }) => `${f} (${Math.round(size / 1024)} KB)`).join("\n  ")}`,
+  );
+}
+
 console.log(`Assembled ${files(out).length} files into ${relative(root, out)} (${homeLocales.length} homepages, ${locales.length + 1} Kids languages).`);

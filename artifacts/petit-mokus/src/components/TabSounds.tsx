@@ -12,8 +12,13 @@ interface TabSoundsProps {
 
 // ── Single sound card ─────────────────────────────────────────────────────────
 
-function SoundCard({ item, language, isOpen, onTap, onInfo }: {
+// The first row of tiles is what a phone shows first: fetch those images at
+// once and the rest only as they scroll into view.
+const EAGER_TILES = 4;
+
+function SoundCard({ item, index, language, isOpen, onTap, onInfo }: {
   item: SoundItem;
+  index: number;
   language: Language;
   isOpen: boolean;
   onTap: () => void;
@@ -33,6 +38,9 @@ function SoundCard({ item, language, isOpen, onTap, onInfo }: {
         <img
           src={item.image}
           alt={item.getName(language)}
+          loading={index < EAGER_TILES ? "eager" : "lazy"}
+          fetchPriority={index < 2 ? "high" : "auto"}
+          decoding="async"
           className="w-full h-full object-cover"
           style={{ objectPosition: item.objectPosition ?? 'center' }}
         />
@@ -123,12 +131,13 @@ export function TabSounds({ language }: TabSoundsProps) {
       </div>
 
       <div className="grid grid-cols-2 gap-4 px-6 pb-36 pt-4 max-w-md mx-auto">
-        {activeCategory.items.map((item) => {
+        {activeCategory.items.map((item, index) => {
           const isOpen = openFact === item.id;
           return (
             <SoundCard
               key={item.id}
               item={item}
+              index={index}
               language={language}
               isOpen={isOpen}
               onTap={() => {

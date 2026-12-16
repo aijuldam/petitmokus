@@ -5,16 +5,16 @@ import { Language, dictionary } from "../lib/i18n";
 import { playAnimalSound } from "../lib/audio";
 import { SuccessOverlay } from "./shared/SuccessOverlay";
 
-import dogPhoto      from "@assets/fran-taylor-3VhTw1T0WwI-unsplash_1777220813646.jpg";
-import catPhoto      from "@assets/animal-face_W8CE6CC9MP_1777221156438.jpg";
-import horsePhoto    from "@assets/luisa-peter-Olt577JtPM0-unsplash_(1)_1777223739525.jpg";
-import cowPhoto      from "@assets/thomas-oldenburger-1SQFd9_zNW4-unsplash_(1)_1777221618899.jpg";
-import foxPhoto      from "@assets/alex-glebov-Y9mp8VnyreQ-unsplash_1777225879484.jpg";
-import wolfPhoto     from "@assets/reyk-odinson-mk2chAKaZR4-unsplash_1777225751422.jpg";
-import squirrelPhoto from "@assets/richard-sagredo-VKe5EyWv8PA-unsplash_1777226655987.jpg";
-import pigPhoto      from "@assets/pascal-debrunner-b-zyMn_e_R4-unsplash_1777226794867.jpg";
-import sheepPhoto    from "@assets/benjamin-sander-bergum-Bpkdz8nkufU-unsplash_1777226933706.jpg";
-import roosterPhoto  from "@assets/alberto-rodriguez-santana-2coVy1szQK4-unsplash_1777227006297.jpg";
+import dogPhoto      from "@assets/fran-taylor-3VhTw1T0WwI-unsplash_1777220813646.webp";
+import catPhoto      from "@assets/animal-face_W8CE6CC9MP_1777221156438.webp";
+import horsePhoto    from "@assets/luisa-peter-Olt577JtPM0-unsplash_(1)_1777223739525.webp";
+import cowPhoto      from "@assets/thomas-oldenburger-1SQFd9_zNW4-unsplash_(1)_1777221618899.webp";
+import foxPhoto      from "@assets/alex-glebov-Y9mp8VnyreQ-unsplash_1777225879484.webp";
+import wolfPhoto     from "@assets/reyk-odinson-mk2chAKaZR4-unsplash_1777225751422.webp";
+import squirrelPhoto from "@assets/richard-sagredo-VKe5EyWv8PA-unsplash_1777226655987.webp";
+import pigPhoto      from "@assets/pascal-debrunner-b-zyMn_e_R4-unsplash_1777226794867.webp";
+import sheepPhoto    from "@assets/benjamin-sander-bergum-Bpkdz8nkufU-unsplash_1777226933706.webp";
+import roosterPhoto  from "@assets/alberto-rodriguez-santana-2coVy1szQK4-unsplash_1777227006297.webp";
 
 interface AnimalItem {
   id: string;
