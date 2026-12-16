@@ -6,7 +6,6 @@ import { TabMusic } from "./components/TabMusic";
 import { TabStories } from "./components/TabStories";
 import { TabGames } from "./components/TabGames";
 import { TabAbout } from "./components/TabAbout";
-import { NewsletterBar } from "./components/NewsletterBar";
 import { StudioApp } from "./components/Studio/StudioApp";
 import { Language } from "./lib/i18n";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -113,7 +112,6 @@ function App() {
         </main>
 
         <BottomNav currentTab={currentTab} setTab={handleTabChange} language={language} />
-        <NewsletterBar language={language} />
       </div>
     </TooltipProvider>
   );
