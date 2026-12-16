@@ -50,14 +50,14 @@ const animalItems: SoundItem[] = [
 // ── Vehicles ─────────────────────────────────────────────────────────────────
 
 const vehicleItems: SoundItem[] = [
-  { id: 'fire-truck',   image: '/vehicles/fire-truck.png',  objectPosition: 'center 40%', color: 'bg-red-50',    getName: l => dictionary.vehicles['fire-truck'][l],   playSound: () => playVehicleSound('fire-truck'),   getFunFact: l => dictionary.vehicleFacts['fire-truck'][l] },
+  { id: 'fire-truck',   image: '/vehicles/fire-truck.jpg',  objectPosition: 'center 40%', color: 'bg-red-50',    getName: l => dictionary.vehicles['fire-truck'][l],   playSound: () => playVehicleSound('fire-truck'),   getFunFact: l => dictionary.vehicleFacts['fire-truck'][l] },
   { id: 'police',       image: '/vehicles/police.jpg',       objectPosition: 'center 50%', color: 'bg-blue-50',   getName: l => dictionary.vehicles['police'][l],       playSound: () => playVehicleSound('police'),       getFunFact: l => dictionary.vehicleFacts['police'][l] },
   { id: 'ambulance',    image: '/vehicles/ambulance.jpg',    objectPosition: 'center 40%', color: 'bg-yellow-50', getName: l => dictionary.vehicles['ambulance'][l],    playSound: () => playVehicleSound('ambulance'),    getFunFact: l => dictionary.vehicleFacts['ambulance'][l] },
   { id: 'construction', image: '/vehicles/construction.jpg', objectPosition: 'center 50%', color: 'bg-amber-50',  getName: l => dictionary.vehicles['construction'][l], playSound: () => playVehicleSound('construction'), getFunFact: l => dictionary.vehicleFacts['construction'][l] },
   { id: 'train',        image: '/vehicles/train.jpg',        objectPosition: 'center 50%', color: 'bg-slate-50',  getName: l => dictionary.vehicles['train'][l],        playSound: () => playVehicleSound('train'),        getFunFact: l => dictionary.vehicleFacts['train'][l] },
   { id: 'school-bus',   image: '/vehicles/schoolbus.jpg',    objectPosition: 'center 50%', color: 'bg-amber-50',  getName: l => dictionary.vehicles['school-bus'][l],   playSound: () => playVehicleSound('school-bus'),   getFunFact: l => dictionary.vehicleFacts['school-bus'][l] },
   { id: 'airplane',     image: '/vehicles/airplane.jpg',     objectPosition: 'center 50%', color: 'bg-sky-50',    getName: l => dictionary.vehicles['airplane'][l],     playSound: () => playVehicleSound('airplane'),     getFunFact: l => dictionary.vehicleFacts['airplane'][l] },
-  { id: 'helicopter',   image: '/vehicles/helicopter.png',   objectPosition: 'center 50%', color: 'bg-sky-50',    getName: l => dictionary.vehicles['helicopter'][l],   playSound: () => playVehicleSound('helicopter'),   getFunFact: l => dictionary.vehicleFacts['helicopter'][l] },
+  { id: 'helicopter',   image: '/vehicles/helicopter.jpg',   objectPosition: 'center 50%', color: 'bg-sky-50',    getName: l => dictionary.vehicles['helicopter'][l],   playSound: () => playVehicleSound('helicopter'),   getFunFact: l => dictionary.vehicleFacts['helicopter'][l] },
 ];
 
 // ── Nature ────────────────────────────────────────────────────────────────────
