@@ -5,8 +5,9 @@ import Recommendations from "../../../components/Recommendations.astro";
 import Base from "../../../layouts/Base.astro";
 import { publishedJournal } from "../../../lib/content";
 import { UI } from "../../../lib/i18n";
+import { publisherRef } from "../../../lib/entity";
 import { alternatesFor, appHref, languageHrefsFor, structuredData, versionsOf } from "../../../lib/journal";
-import { absolute, AUTHOR_URL, BABYNAMING_URL, BRAND, formatDate, isoDate, KIDS_URL, SOCIAL_IMAGE, wishesAppHref } from "../../../lib/site";
+import { absolute, AUTHOR_URL, BABYNAMING_URL, formatDate, isoDate, KIDS_URL, SOCIAL_IMAGE, wishesAppHref } from "../../../lib/site";
 
 export async function getStaticPaths() {
   const posts = await publishedJournal();
@@ -40,7 +41,7 @@ const jsonLd = structuredData(post, {
   mainEntityOfPage: absolute(path),
   image: post.data.heroImage ? absolute(post.data.heroImage.src) : SOCIAL_IMAGE,
   author: { "@type": "Organization", name: post.data.author, url: absolute(AUTHOR_URL) },
-  publisher: { "@type": "Organization", name: BRAND, logo: { "@type": "ImageObject", url: SOCIAL_IMAGE } },
+  publisher: publisherRef(),
 });
 ---
 <Base title={post.data.title} exactTitle={post.data.htmlTitle} description={post.data.description} path={path} ogType="article" jsonLd={jsonLd} alternates={alternatesFor(versions)} languageHrefs={languageHrefsFor(versions)}>

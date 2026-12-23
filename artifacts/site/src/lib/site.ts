@@ -12,6 +12,8 @@ export const WISHES_APP_URL = (import.meta.env.PUBLIC_WISHES_APP_URL as string |
 export const WISHES_LIVE = import.meta.env.PUBLIC_WISHES_LIVE === "true";
 export const AUTHOR_URL = "/en/#our-story";
 export const authorUrl = (locale: string) => `/${locale}/#our-story`;
+/** The address the product emails already give for contacting Petit Mokus. */
+export const CONTACT_EMAIL = "hello@petitmokus.com";
 /** Square brand image already shipped at the site root by the Kids build. */
 export const SOCIAL_IMAGE = `${SITE}/favicon-512x512.png`;
 
@@ -21,6 +23,8 @@ export const HOME_LOCALES = ["en", "fr", "hu", "de", "it", "es", "pt"] as const;
 export const homeUrl = (locale: string) => `/${locale}/`;
 /** Kids, in every language it speaks, at /<locale>/kids/. */
 export const kidsUrl = (locale: string) => `/${locale}/kids/`;
+/** The About page, at /<locale>/about/. */
+export const aboutUrl = (locale: string) => `/${locale}/about/`;
 /** Wishes, at /<locale>/wishes/. */
 export const wishesUrl = (locale: string) => `/${locale}/wishes/`;
 /** A sign-up or sign-in link into the Wishes app, in the visitor's language. */

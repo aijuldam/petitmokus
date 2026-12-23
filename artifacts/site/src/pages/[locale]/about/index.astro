@@ -1,0 +1,100 @@
+---
+// The About page, in every language with a homepage, English included. It
+// says in one place who makes Petit Mokus, what each product is and where
+// the name comes from, so a search engine or an AI assistant can identify
+// the brand. The facts come from the homepage copy and the product registry;
+// lib/about-copy.ts only adds the headings and the contact line.
+import Base from "../../../layouts/Base.astro";
+import { ABOUT } from "../../../lib/about-copy";
+import { ORGANIZATION_ID, organizationNode, WEBSITE_ID, websiteNode } from "../../../lib/entity";
+import { HOME } from "../../../lib/home-copy";
+import { type Locale, UI } from "../../../lib/i18n";
+import { isLive, productHref, speaksLocale, text, visibleProducts } from "../../../lib/products";
+import { aboutUrl, absolute, CONTACT_EMAIL, HOME_LOCALES } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return HOME_LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const c = ABOUT[locale];
+const h = HOME[locale];
+const t = UI[locale];
+const path = aboutUrl(locale);
+const products = visibleProducts().filter(isLive);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${absolute(path)}#webpage`,
+      url: absolute(path),
+      name: c.title,
+      description: c.description,
+      inLanguage: locale,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+      mainEntity: { "@id": ORGANIZATION_ID },
+    },
+    organizationNode(locale),
+    websiteNode(),
+  ],
+};
+// The same page in every language, for search engines (English is the default).
+const alternates = [
+  ...HOME_LOCALES.map((l) => ({ hreflang: l, href: absolute(aboutUrl(l)) })),
+  { hreflang: "x-default", href: absolute(aboutUrl("en")) },
+];
+const languageHrefs = Object.fromEntries(HOME_LOCALES.map((l) => [l, aboutUrl(l)]));
+---
+<Base title={c.title} exactTitle={c.title} description={c.description} path={path} jsonLd={jsonLd} locale={locale} alternates={alternates} languageHrefs={languageHrefs}>
+  <div class="wrap narrow about">
+    <header class="page-head">
+      <h1>{c.title}</h1>
+      <p class="muted">{h.lead}</p>
+    </header>
+
+    <section aria-labelledby="about-who">
+      <h2 id="about-who">{c.whoTitle}</h2>
+      <p>{h.storyLead} {h.story[0]}</p>
+    </section>
+
+    <section aria-labelledby="about-why">
+      <h2 id="about-why">{c.whyTitle}</h2>
+      <p>{h.fits[0].title}. {h.fits[0].text}</p>
+      <p>{h.story[2]}</p>
+    </section>
+
+    <section aria-labelledby="about-name">
+      <h2 id="about-name">{c.nameTitle}</h2>
+      <p>{h.story[1]}</p>
+    </section>
+
+    <section aria-labelledby="about-products">
+      <h2 id="about-products">{h.worldsTitle}</h2>
+      <ul class="list">
+        {products.map((p) => {
+          const note = !speaksLocale(p, locale) ? p.languageNote?.[locale] : undefined;
+          return (
+            <li class="card">
+              <h3><a href={productHref(p, locale, "nav")}>{p.fullName}</a></h3>
+              <p class="muted">{text(p.oneLiner, locale)}</p>
+              {note && <p class="muted about-note">{note}</p>}
+            </li>
+          );
+        })}
+      </ul>
+      <p>{h.oneAccount}</p>
+    </section>
+
+    <section aria-labelledby="about-languages">
+      <h2 id="about-languages">{t.languages}</h2>
+      <p>{h.fits[2].text}</p>
+    </section>
+
+    <section aria-labelledby="about-contact">
+      <h2 id="about-contact">{c.contactTitle}</h2>
+      <p>{c.contactText} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </section>
+  </div>
+</Base>

@@ -5,8 +5,9 @@ import Recommendations from "../../../components/Recommendations.astro";
 import Base from "../../../layouts/Base.astro";
 import { publishedJournal } from "../../../lib/content";
 import { formatLocalDate, JOURNAL_LOCALES, type Locale, UI } from "../../../lib/i18n";
+import { publisherRef } from "../../../lib/entity";
 import { alternatesFor, appHref, languageHrefsFor, structuredData, versionsOf } from "../../../lib/journal";
-import { absolute, authorUrl, BABYNAMING_URL, BRAND, isoDate, kidsUrl, SOCIAL_IMAGE, wishesAppHref } from "../../../lib/site";
+import { absolute, authorUrl, BABYNAMING_URL, isoDate, kidsUrl, SOCIAL_IMAGE, wishesAppHref } from "../../../lib/site";
 
 // Articles in every Journal language except English. Same page as
 // /en/journal/[slug] with the interface words translated.
@@ -73,7 +74,7 @@ const jsonLd = structuredData(post, {
         }
       : undefined,
   author: { "@type": "Organization", name: post.data.author, url: absolute(authorUrl(locale)) },
-  publisher: { "@type": "Organization", name: BRAND, logo: { "@type": "ImageObject", url: SOCIAL_IMAGE } },
+  publisher: publisherRef(),
 });
 ---
 <Base

@@ -7,10 +7,11 @@ import Base from "../layouts/Base.astro";
 import World from "./World.astro";
 import WorldSymbol from "./WorldSymbol.astro";
 import { publishedJournal, publishedUpdates } from "../lib/content";
+import { organizationNode, websiteNode } from "../lib/entity";
 import { HOME } from "../lib/home-copy";
 import { formatLocalDate, type Locale, UI } from "../lib/i18n";
 import { isLive, productHref, productUrl, speaksLocale, text, visibleProducts } from "../lib/products";
-import { absolute, BRAND, HOME_LOCALES, homeUrl, isoDate, SITE, SOCIAL_IMAGE, TAGLINE } from "../lib/site";
+import { absolute, BRAND, HOME_LOCALES, homeUrl, isoDate, TAGLINE } from "../lib/site";
 
 interface Props {
   locale: Locale;
@@ -23,16 +24,12 @@ const [article] = await publishedJournal(locale);
 const [update] = locale === "en" ? await publishedUpdates() : [];
 const products = visibleProducts();
 const title = `${BRAND} | ${c.pageTitle}`;
-// The organisation and its products (HP-4).
+// The organisation, the site and its products (HP-4; the organisation is shared, see lib/entity.ts).
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      name: BRAND,
-      url: `${SITE}${homeUrl(locale)}`,
-      logo: SOCIAL_IMAGE,
-    },
+    organizationNode(locale),
+    websiteNode(),
     {
       "@type": "ItemList",
       name: c.worldsTitle,
