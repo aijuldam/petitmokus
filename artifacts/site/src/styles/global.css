@@ -176,6 +176,13 @@ a.card:hover { box-shadow: var(--pm-shadow-md); transform: translateY(-2px); }
 .list .card h2, .list .card h3 { font-size: 1.35rem; }
 .meta { font-size: 0.9rem; }
 .more { padding-bottom: 2.5rem; }
+/* About page */
+.about { padding-bottom: 2.5rem; }
+.about section { padding-top: 1.5rem; }
+.about section > h2 { margin-bottom: 0.6rem; font-size: 1.4rem; }
+.about p + p { margin-top: 0.75rem; }
+.about .list { margin-top: 1rem; padding-bottom: 1rem; }
+.about .card h3 a { color: var(--pm-text); }
 .article { padding-bottom: 3rem; }
 .article h2 { margin: 2rem 0 0.6rem; font-size: 1.4rem; }
 .article p { margin-top: 0.9rem; }

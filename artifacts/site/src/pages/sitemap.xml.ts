@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { publishedJournal, publishedUpdates } from "../lib/content";
 import { JOURNAL_LOCALES } from "../lib/i18n";
-import { absolute, HOME_LOCALES, homeUrl, isoDate, KIDS_LOCALES, kidsUrl, WISHES_LIVE, wishesUrl } from "../lib/site";
+import { aboutUrl, absolute, HOME_LOCALES, homeUrl, isoDate, KIDS_LOCALES, kidsUrl, WISHES_LIVE, wishesUrl } from "../lib/site";
 
 // Every homepage, the Journal in every language, and Kids in every language
 // it speaks. Drafts,
@@ -11,8 +11,15 @@ export const GET: APIRoute = async () => {
   const localJournals = await Promise.all(
     JOURNAL_LOCALES.map(async (locale) => ({ locale, posts: await publishedJournal(locale) })),
   );
-  const urls: { path: string; lastmod?: string }[] = [
+  // The About page lists its other languages here too, matching the
+  // hreflang links in each page's head (every version names all the others).
+  const aboutAlternates = [
+    ...HOME_LOCALES.map((l) => ({ hreflang: l as string, path: aboutUrl(l) })),
+    { hreflang: "x-default", path: aboutUrl("en") },
+  ];
+  const urls: { path: string; lastmod?: string; alternates?: { hreflang: string; path: string }[] }[] = [
     ...HOME_LOCALES.map((l) => ({ path: homeUrl(l) })),
+    ...HOME_LOCALES.map((l) => ({ path: aboutUrl(l), alternates: aboutAlternates })),
     ...(WISHES_LIVE ? HOME_LOCALES.map((l) => ({ path: wishesUrl(l) })) : []),
     { path: "/en/journal/" },
     ...posts.map((p) => ({ path: `/en/journal/${p.id}/`, lastmod: isoDate(p.data.updatedAt ?? p.data.publishedAt) })),
@@ -30,8 +37,11 @@ export const GET: APIRoute = async () => {
   ];
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((u) => `  <url><loc>${absolute(u.path)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`),
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls.map((u) => {
+      const links = (u.alternates ?? []).map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${absolute(a.path)}"/>`).join("");
+      return `  <url><loc>${absolute(u.path)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}${links}</url>`;
+    }),
     "</urlset>",
     "",
   ].join("\n");

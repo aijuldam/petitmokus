@@ -5,7 +5,7 @@ import LanguageList from "../components/LanguageList.astro";
 import WorldSymbol from "../components/WorldSymbol.astro";
 import { type Locale, UI } from "../lib/i18n";
 import { navProducts, productHref } from "../lib/products";
-import { absolute, BRAND, homeUrl, SOCIAL_IMAGE, TAGLINE } from "../lib/site";
+import { aboutUrl, absolute, BRAND, homeUrl, SOCIAL_IMAGE, TAGLINE } from "../lib/site";
 import type { SymbolId } from "../lib/symbols";
 
 interface Props {
@@ -116,6 +116,7 @@ const links: { href: string; label: string; current?: boolean; symbol?: SymbolId
           <ul class="footer-links">
             <li><a href={homeHref}>{t.home}</a></li>
             {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={aboutUrl(locale)} aria-current={path === aboutUrl(locale) ? "page" : undefined}>{t.about}</a></li>
           </ul>
         </nav>
         <details class="disclosure footer-lang" id="languages">
