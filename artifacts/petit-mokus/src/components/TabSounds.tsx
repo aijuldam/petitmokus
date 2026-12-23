@@ -56,13 +56,19 @@ function SoundCard({ item, index, language, isOpen, onTap, onInfo }: {
             aria-label="Fun fact"
             onClick={onInfo}
             className={cn(
-              "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold transition-colors flex-shrink-0 cursor-pointer select-none",
-              isOpen
-                ? "bg-primary text-white"
-                : "bg-foreground/10 text-foreground/50 hover:bg-primary/20 hover:text-primary",
+              "-m-3 p-3 flex items-center justify-center flex-shrink-0 cursor-pointer select-none group/info",
             )}
           >
-            i
+            <span
+              className={cn(
+                "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold transition-colors",
+                isOpen
+                  ? "bg-primary text-white"
+                  : "bg-foreground/10 text-foreground/50 group-hover/info:bg-primary/20 group-hover/info:text-primary",
+              )}
+            >
+              i
+            </span>
           </span>
         )}
       </div>
@@ -111,13 +117,13 @@ export function TabSounds({ language }: TabSoundsProps) {
         />
 
         {/* Category pill selector */}
-        <div className="flex gap-2 mt-4 mb-1">
+        <div className="flex flex-wrap gap-2 mt-4 mb-1">
           {soundCategories.map(cat => (
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
               className={cn(
-                "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200",
+                "flex items-center gap-1.5 px-4 min-h-11 rounded-full text-sm font-semibold transition-all duration-200",
                 cat.id === activeCategoryId
                   ? "bg-primary text-white shadow-sm"
                   : "bg-muted/60 text-foreground/60 hover:bg-muted hover:text-foreground",

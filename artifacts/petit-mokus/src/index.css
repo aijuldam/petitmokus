@@ -161,6 +161,30 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
+
+  /* Small hands on phones: pulling down must not reload the page (and lose
+     the game), fast taps must not zoom, and a long press must not open the
+     "save image" sheet or select a word. Inputs stay selectable. */
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+  body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
 }
 
 @layer utilities {

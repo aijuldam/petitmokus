@@ -10,7 +10,7 @@ import { StudioApp } from "./components/Studio/StudioApp";
 import { Language } from "./lib/i18n";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { trackTabView } from "./lib/analytics";
-import { stopAllAudio } from "./lib/audio";
+import { stopAllAudio, stopSounds, unlockAudio } from "./lib/audio";
 
 // ── Language ↔ URL path mapping ───────────────────────────────────────────
 const PATH_TO_LANGUAGE: Record<string, Language> = {
@@ -79,12 +79,38 @@ function App() {
     return () => window.removeEventListener("pagehide", stopAllAudio);
   }, []);
 
+  // Sound on phones. The first touch unlocks the shared player (iPhone only
+  // plays timer-started sounds after that), and starting one lullaby pauses
+  // the others so two songs never overlap.
+  useEffect(() => {
+    const events = ["touchend", "click", "keydown"] as const;
+    const unlock = () => {
+      unlockAudio();
+      events.forEach((e) => window.removeEventListener(e, unlock, true));
+    };
+    events.forEach((e) => window.addEventListener(e, unlock, true));
+    const onePlayer = (event: Event) => {
+      const started = event.target;
+      if (!(started instanceof HTMLMediaElement) || !started.controls) return;
+      stopSounds();
+      document.querySelectorAll<HTMLMediaElement>("audio, video").forEach((media) => {
+        if (media !== started) media.pause();
+      });
+    };
+    document.addEventListener("play", onePlayer, true);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, unlock, true));
+      document.removeEventListener("play", onePlayer, true);
+    };
+  }, []);
+
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang);
     syncUrlToLanguage(lang);
   };
 
   const handleTabChange = (tab: TabType) => {
+    stopSounds();
     setCurrentTab(tab);
     trackTabView(tab);
   };

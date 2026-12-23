@@ -222,7 +222,7 @@ export function TabGames({ language }: TabGamesProps) {
               <button
                 key={entry.id}
                 onClick={() => switchMode(entry.id)}
-                className={`flex-shrink-0 py-2 px-3 rounded-xl text-xs font-bold transition-all duration-200 whitespace-nowrap ${
+                className={`flex-shrink-0 min-h-11 px-3 rounded-xl text-xs font-bold transition-all duration-200 whitespace-nowrap ${
                   mode === entry.id
                     ? 'bg-card shadow text-primary'
                     : 'text-muted-foreground hover:text-foreground/70'

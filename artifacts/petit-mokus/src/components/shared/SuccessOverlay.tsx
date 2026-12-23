@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { RefreshCw } from 'lucide-react';
 import { dictionary } from '../../lib/i18n';
 import type { Language } from '../../lib/i18n';
+import { getAudioContext } from '../../lib/audio';
 
 const ui = dictionary.ui;
 
@@ -18,11 +19,10 @@ interface SuccessOverlayProps {
 // Generated on the fly so we ship no extra audio asset.
 function playClapSound(): void {
   try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
+    // The shared context, unlocked on the first touch: a context created
+    // here, outside a tap, would stay silent on iPhone.
+    const ctx = getAudioContext();
+    if (!ctx) return;
     const now = ctx.currentTime;
     const claps = 4;
     const interval = 0.13;
@@ -53,12 +53,8 @@ function playClapSound(): void {
       src.start(t0);
       src.stop(t0 + duration);
     }
-    // Auto-close the context shortly after the last clap to free resources.
-    setTimeout(() => {
-      void ctx.close().catch(() => undefined);
-    }, (claps * interval + 0.4) * 1000);
   } catch {
-    // Audio failures are non-fatal — the visual celebration still plays.
+    // Audio failures are non-fatal: the visual celebration still plays.
   }
 }
 

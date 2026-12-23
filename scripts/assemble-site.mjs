@@ -168,4 +168,17 @@ if (heavy.length) {
   );
 }
 
+// The short Kids sounds are tapped on mobile data: each stays a small clip,
+// and no uncompressed WAV ships at all.
+const MAX_SOUND_BYTES = 100 * 1024;
+const loud = files(out)
+  .filter((f) => /(^|\/)sounds\/[^/]+\.(mp3|m4a|ogg)$/i.test(f) || /\.wav$/i.test(f))
+  .map((f) => ({ f, size: statSync(join(out, f)).size }))
+  .filter(({ f, size }) => size > MAX_SOUND_BYTES || /\.wav$/i.test(f));
+if (loud.length) {
+  throw new Error(
+    `Sound clips over ${MAX_SOUND_BYTES / 1024} KB, or WAV files:\n  ${loud.map(({ f, size }) => `${f} (${Math.round(size / 1024)} KB)`).join("\n  ")}`,
+  );
+}
+
 console.log(`Assembled ${files(out).length} files into ${relative(root, out)} (${homeLocales.length} homepages, ${locales.length + 1} Kids languages).`);

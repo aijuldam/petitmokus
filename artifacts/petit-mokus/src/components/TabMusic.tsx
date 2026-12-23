@@ -290,7 +290,7 @@ export function TabMusic({ language }: TabMusicProps) {
               </div>
 
               <div className="px-4 pb-3">
-                <audio controls src="/pirouette-cacahuete.mp3" className="w-full h-10" style={{ accentColor: 'var(--primary)' }} />
+                <audio controls preload="metadata" src="/pirouette-cacahuete.mp3" className="w-full h-12" style={{ accentColor: 'var(--primary)' }} />
               </div>
 
               <div className="px-4 pb-4">
@@ -345,7 +345,7 @@ export function TabMusic({ language }: TabMusicProps) {
               </div>
 
               <div className="px-4 pb-3">
-                <audio controls src="/frere-jacques.mp3" className="w-full h-10" style={{ accentColor: 'var(--primary)' }} />
+                <audio controls preload="metadata" src="/frere-jacques.mp3" className="w-full h-12" style={{ accentColor: 'var(--primary)' }} />
               </div>
 
               {/* Language tab buttons */}
@@ -438,7 +438,7 @@ export function TabMusic({ language }: TabMusicProps) {
               </div>
 
               <div className="px-4 pb-3">
-                <audio controls src="/au-clair-de-la-lune.mp3" className="w-full h-10" style={{ accentColor: 'var(--primary)' }} />
+                <audio controls preload="metadata" src="/au-clair-de-la-lune.mp3" className="w-full h-12" style={{ accentColor: 'var(--primary)' }} />
               </div>
 
               <div className="px-4 pb-4">
@@ -492,7 +492,7 @@ export function TabMusic({ language }: TabMusicProps) {
               </div>
 
               <div className="px-4 pb-3">
-                <audio controls src="/fais-dodo.mp3" className="w-full h-10" style={{ accentColor: 'var(--primary)' }} />
+                <audio controls preload="metadata" src="/fais-dodo.mp3" className="w-full h-12" style={{ accentColor: 'var(--primary)' }} />
               </div>
 
               <div className="px-4 pb-4">
@@ -546,7 +546,7 @@ export function TabMusic({ language }: TabMusicProps) {
               </div>
 
               <div className="px-4 pb-3">
-                <audio controls src="/hush-little-baby.mp3" className="w-full h-10" style={{ accentColor: 'var(--primary)' }} />
+                <audio controls preload="metadata" src="/hush-little-baby.mp3" className="w-full h-12" style={{ accentColor: 'var(--primary)' }} />
               </div>
 
               <div className="px-4 pb-4">
@@ -600,7 +600,7 @@ export function TabMusic({ language }: TabMusicProps) {
               </div>
 
               <div className="px-4 pb-3">
-                <audio controls src="/twinkle-twinkle.mp3" className="w-full h-10" style={{ accentColor: 'var(--primary)' }} />
+                <audio controls preload="metadata" src="/twinkle-twinkle.mp3" className="w-full h-12" style={{ accentColor: 'var(--primary)' }} />
               </div>
 
               <div className="px-4 pb-4">
