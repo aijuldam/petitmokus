@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { ABOUT } from "../lib/about-copy";
+import { publishedJournal } from "../lib/content";
 import { HOME } from "../lib/home-copy";
 import { LOCALES, UI } from "../lib/i18n";
 import { isLive, productUrl, visibleProducts } from "../lib/products";
@@ -12,7 +13,9 @@ import { aboutUrl, absolute, BRAND, CONTACT_EMAIL, HOME_LOCALES, homeUrl, SITE, 
 const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language" });
 const names = (codes: readonly string[]) => codes.map((code) => LANGUAGE_NAMES.of(code)).join(", ");
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  // Every English Journal article, newest first, so an assistant can find the page that answers a question.
+  const articles = await publishedJournal("en");
   const h = HOME.en;
   const products = visibleProducts().filter(isLive);
   const body = [
@@ -38,6 +41,10 @@ export const GET: APIRoute = () => {
     "",
     `- [Journal](${absolute("/en/journal/")}): ${UI.en.journalLead}`,
     `- [Product updates](${absolute("/en/updates/")}): what is new in the products.`,
+    "",
+    "## Journal articles",
+    "",
+    ...articles.map((post) => `- [${post.data.title}](${absolute(`/en/journal/${post.id}/`)}): ${sentence(post.data.description)}`),
     "",
     "## Optional",
     "",

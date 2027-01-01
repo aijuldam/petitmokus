@@ -77,7 +77,7 @@ const jsonLd = structuredData(post, {
   publisher: publisherRef(),
 });
 ---
-<Base
+<Base image={post.data.heroImage}
   title={post.data.seoTitle ?? post.data.title}
   exactTitle={post.data.htmlTitle}
   description={post.data.description}
@@ -100,6 +100,7 @@ const jsonLd = structuredData(post, {
         {updated.getTime() !== published.getTime() && <> · {t.updated} <time datetime={isoDate(updated)}>{formatLocalDate(updated, locale)}</time></>}
       </p>
     </header>
+    {post.data.heroImage && <img class="hero" src={post.data.heroImage.src} alt={post.data.heroImage.alt} width="1200" height="630" fetchpriority="high" decoding="async" />}
     {fallback ? <div lang={textLocale}><Content /></div> : <Content />}
     <Recommendations slugs={post.data.recommendations} locale={locale} />
     {product && <p style="margin-top:2rem"><a class="pill pill-outline" href={product.href}>{fallback ? t.open(product.label) : (post.data.cta ?? t.open(product.label))}</a></p>}

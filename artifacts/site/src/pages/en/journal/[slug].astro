@@ -44,7 +44,7 @@ const jsonLd = structuredData(post, {
   publisher: publisherRef(),
 });
 ---
-<Base title={post.data.title} exactTitle={post.data.htmlTitle} description={post.data.description} path={path} ogType="article" jsonLd={jsonLd} alternates={alternatesFor(versions)} languageHrefs={languageHrefsFor(versions)}>
+<Base image={post.data.heroImage} title={post.data.title} exactTitle={post.data.htmlTitle} description={post.data.description} path={path} ogType="article" jsonLd={jsonLd} alternates={alternatesFor(versions)} languageHrefs={languageHrefsFor(versions)}>
   <article class="wrap narrow article">
     <header class="page-head">
       <p class="meta"><a href="/en/journal/">Journal</a></p>
@@ -55,6 +55,7 @@ const jsonLd = structuredData(post, {
         {updated.getTime() !== published.getTime() && <> · Updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time></>}
       </p>
     </header>
+    {post.data.heroImage && <img class="hero" src={post.data.heroImage.src} alt={post.data.heroImage.alt} width="1200" height="630" fetchpriority="high" decoding="async" />}
     <Content />
     <Recommendations slugs={post.data.recommendations} locale="en" />
     {product && <p style="margin-top:2rem"><a class="pill" href={product.href}>{post.data.cta ?? `Open ${product.label}`}</a></p>}
