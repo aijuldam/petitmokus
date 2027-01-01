@@ -1,0 +1,58 @@
+# Builds Kids and the parent site, and deploys them to petitmokus.com
+# (Cloudflare Pages project "petitmokus") on every push to the release branch.
+# Setup and rollback: docs/deploy.md
+name: Deploy petitmokus.com
+
+on:
+  push:
+    branches: [release/kids-sound-about]
+
+permissions:
+  contents: read
+
+# One deploy at a time; a running one is never cut off.
+concurrency:
+  group: deploy-petitmokus
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the Cloudflare token is set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret (see docs/deploy.md), then re-run this job."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build, check and assemble
+        env:
+          PUBLIC_WISHES_LIVE: "true"
+          # Optional: only needed once an article lists Wishes gift picks.
+          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/assemble-site.mjs
+
+      # "--branch main" is the Pages project's production branch, not a Git branch.
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: b57e8ee3bb037d2ce051046eeb28fd2c
+        run: npx --yes wrangler@4.177.0 pages deploy artifacts/site-output --project-name petitmokus --branch main --commit-hash "$GITHUB_SHA"
